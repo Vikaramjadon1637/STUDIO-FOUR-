@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Four — Luxury Hair Salon · South Lake Tahoe, CA</title>
+
+  <!-- SEO Meta -->
+  <meta name="description" content="Studio Four — Premier luxury hair salon in South Lake Tahoe. Expert haircuts, precision color, Goldwell products, bridal & keratin. 4.9★ from 16 reviews. Book today." />
+  <meta name="keywords" content="hair salon South Lake Tahoe, luxury haircut Tahoe, Goldwell color South Lake Tahoe, Studio Four salon, 868 Emerald Bay Rd" />
+  <meta name="author" content="Studio Four" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://studiofour.salon/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="business.business" />
+  <meta property="og:title" content="Studio Four — Luxury Hair Salon · South Lake Tahoe" />
+  <meta property="og:description" content="Premium hair artistry in the heart of South Lake Tahoe. Goldwell products, precision cuts, expert color." />
+  <meta property="og:url" content="https://studiofour.salon/" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=1200" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Studio Four — Luxury Hair Salon · South Lake Tahoe" />
+  <meta name="twitter:description" content="Premier hair salon in South Lake Tahoe. 4.9★ from 16 clients." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=1200" />
+
+  <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Studio Four",
+    "image": "https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=1200",
+    "url": "https://studiofour.salon/",
+    "telephone": "+15306000088",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "868 Emerald Bay Rd",
+      "addressLocality": "South Lake Tahoe",
+      "addressRegion": "CA",
+      "postalCode": "96150",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 38.9399,
+      "longitude": -119.9772
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "16"
+    },
+    "openingHours": ["Mo-Sa 09:00-18:00"],
+    "priceRange": "$$$"
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/SplitText.min.js" defer></script>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/bundled/lenis.min.js" defer></script>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+  </div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="loader-v">S</span><span class="loader-i">4</span>
+      </div>
+      <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+      <div class="loader-text">Crafting Your Experience</div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <a href="#hero" class="nav-logo-link">STUDIO FOUR</a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#services" class="nav-link">Services</a></li>
+      <li><a href="#about" class="nav-link">Atelier</a></li>
+      <li><a href="#reviews" class="nav-link">Stories</a></li>
+      <li><a href="#location" class="nav-link">Visit</a></li>
+    </ul>
+    <a href="#booking" class="nav-cta">Book Now</a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#services" class="mm-link">Services</a></li>
+      <li><a href="#about" class="mm-link">Atelier</a></li>
+      <li><a href="#reviews" class="mm-link">Stories</a></li>
+      <li><a href="#location" class="mm-link">Visit</a></li>
+      <li><a href="#booking" class="mm-link mm-cta">Book Appointment</a></li>
+    </ul>
+  </div>
+
+  <!-- ── HERO ── -->
+  <section class="hero" id="hero">
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow reveal-text">South Lake Tahoe · 868 Emerald Bay Rd</div>
+      <h1 class="hero-title">
+        <span class="hero-title-line reveal-line">STUDIO</span>
+        <span class="hero-title-line reveal-line italic">Four</span>
+      </h1>
+      <p class="hero-sub reveal-text">
+        Precision hair artistry nestled in the<br />beauty of South Lake Tahoe.
+      </p>
+      <div class="hero-actions reveal-text">
+        <a href="#booking" class="btn-primary magnetic">
+          <span>Book Appointment</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#services" class="btn-ghost magnetic">
+          <span>Explore Services</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="hero-rating">
+        <span class="hero-stars">★★★★★</span>
+        <span class="hero-rating-val">4.9</span>
+        <span class="hero-rating-sub">from 16 verified clients</span>
+      </div>
+      <div class="hero-scroll">
+        <span>Scroll</span>
+        <div class="hero-scroll-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ── -->
+  <div class="marquee-strip">
+    <div class="marquee-inner" id="marqueeInner">
+      <span>Precision Cuts</span><span>·</span>
+      <span>Goldwell Color</span><span>·</span>
+      <span>Balayage</span><span>·</span>
+      <span>Keratin</span><span>·</span>
+      <span>Bridal Styling</span><span>·</span>
+      <span>Beard Grooming</span><span>·</span>
+      <span>Precision Cuts</span><span>·</span>
+      <span>Goldwell Color</span><span>·</span>
+      <span>Balayage</span><span>·</span>
+      <span>Keratin</span><span>·</span>
+      <span>Bridal Styling</span><span>·</span>
+      <span>Beard Grooming</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- ── ABOUT / ATELIER ── -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="about-img-wrap reveal-img">
+          <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=800&auto=format&fit=crop&q=85" alt="Studio Four Interior" loading="lazy" />
+          <div class="about-img-tag">868 Emerald Bay Rd · South Lake Tahoe</div>
+        </div>
+      </div>
+      <div class="about-right">
+        <div class="about-eyebrow reveal-text">The Studio</div>
+        <h2 class="about-title reveal-split">
+          Where Craft Meets<br /><em>Natural Beauty</em>
+        </h2>
+        <p class="about-body reveal-text">
+          Studio Four is South Lake Tahoe's destination for those who refuse to compromise on quality. Clean, welcoming, and effortlessly luxurious — our studio is designed to feel like a private retreat from the moment you walk in.
+        </p>
+        <p class="about-body reveal-text">
+          With easy parking, seamless scheduling, and a team that truly listens — every visit is elevated well beyond the ordinary salon experience. Proudly using Goldwell professional products for every color service.
+        </p>
+        <div class="about-stats">
+          <div class="stat reveal-text">
+            <span class="stat-num">4.9</span>
+            <span class="stat-label">Google Rating</span>
+          </div>
+          <div class="stat reveal-text">
+            <span class="stat-num counter" data-target="16">0</span><span class="stat-num">+</span>
+            <span class="stat-label">Five-Star Reviews</span>
+          </div>
+          <div class="stat reveal-text">
+            <span class="stat-num">★</span>
+            <span class="stat-label">Goldwell Partner</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ── -->
+  <section class="services" id="services">
+    <div class="services-header">
+      <div class="services-eyebrow reveal-text">Our Craft</div>
+      <h2 class="services-title reveal-split">Services</h2>
+    </div>
+
+    <div class="services-list">
+
+      <div class="service-item reveal-service" data-index="01">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=900&auto=format&fit=crop&q=85" alt="Precision Haircut" loading="lazy" />
+        </div>
+        <div class="service-content">
+          <span class="service-num">01</span>
+          <h3 class="service-name">Precision Haircuts</h3>
+          <p class="service-desc">Every cut begins with a thorough consultation. We study your face shape, texture, lifestyle — and create a silhouette that is unmistakably, effortlessly yours.</p>
+          <a href="#booking" class="service-cta">Book This Service →</a>
+        </div>
+      </div>
+
+      <div class="service-item reveal-service reverse" data-index="02">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1620331311520-246422fd82f9?w=900&auto=format&fit=crop&q=85" alt="Goldwell Color" loading="lazy" />
+        </div>
+        <div class="service-content">
+          <span class="service-num">02</span>
+          <h3 class="service-name">Goldwell Color</h3>
+          <p class="service-desc">As a proud Goldwell partner, we use only the finest professional color systems. From rich all-over color to luminous balayage — the results speak for themselves.</p>
+          <a href="#booking" class="service-cta">Book This Service →</a>
+        </div>
+      </div>
+
+      <div class="service-item reveal-service" data-index="03">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1523263685509-57c1d050d19b?w=900&auto=format&fit=crop&q=85" alt="Bridal Styling" loading="lazy" />
+        </div>
+        <div class="service-content">
+          <span class="service-num">03</span>
+          <h3 class="service-name">Bridal Styling</h3>
+          <p class="service-desc">Your most important day deserves artistry that endures. Our bridal specialists work from trial to ceremony day — every pin placed with intention, every curl perfected.</p>
+          <a href="#booking" class="service-cta">Book This Service →</a>
+        </div>
+      </div>
+
+      <div class="service-item reveal-service reverse" data-index="04">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?w=900&auto=format&fit=crop&q=85" alt="Keratin Treatment" loading="lazy" />
+        </div>
+        <div class="service-content">
+          <span class="service-num">04</span>
+          <h3 class="service-name">Keratin Treatment</h3>
+          <p class="service-desc">Smooth, strengthen, and revitalize. Our keratin treatments eliminate frizz and restore vibrancy — delivering glass-like shine that lasts for months.</p>
+          <a href="#booking" class="service-cta">Book This Service →</a>
+        </div>
+      </div>
+
+      <div class="service-item reveal-service" data-index="05">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1626954079979-ec4953e22876?w=900&auto=format&fit=crop&q=85" alt="Balayage" loading="lazy" />
+        </div>
+        <div class="service-content">
+          <span class="service-num">05</span>
+          <h3 class="service-name">Balayage & Highlights</h3>
+          <p class="service-desc">Sun-kissed dimension painted by hand. Our balayage technique is tailored to each client — creating natural-looking movement that grows out beautifully.</p>
+          <a href="#booking" class="service-cta">Book This Service →</a>
+        </div>
+      </div>
+
+      <div class="service-item reveal-service reverse" data-index="06">
+        <div class="service-img">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=900&auto=format&fit=crop&q=85" alt="Beard Grooming" loading="lazy" />
+        </div>
+        <div class="service-content">
+          <span class="service-num">06</span>
+          <h3 class="service-name">Beard Grooming</h3>
+          <p class="service-desc">Defined, shaped, and refined. Our beard services are tailored to the modern gentleman — precise lines, clean edges, and a finish that commands attention.</p>
+          <a href="#booking" class="service-cta">Book This Service →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── PHILOSOPHY INTERLUDE ── -->
+  <section class="philosophy">
+    <div class="philosophy-inner">
+      <blockquote class="philosophy-quote reveal-split">
+        "Great hair doesn't happen by chance.<br />It happens by appointment."
+        <cite>— Studio Four Philosophy</cite>
+      </blockquote>
+      <div class="philosophy-line reveal-text">
+        Every strand is treated with intention. Every client, with care.
+      </div>
+    </div>
+  </section>
+
+  <!-- ── REVIEWS ── -->
+  <section class="reviews" id="reviews">
+    <div class="reviews-header">
+      <div class="reviews-eyebrow reveal-text">Client Stories</div>
+      <h2 class="reviews-title reveal-split">What Our Clients Say</h2>
+      <div class="reviews-rating reveal-text">
+        <div class="rr-score">4.9</div>
+        <div class="rr-detail">
+          <div class="rr-stars">★★★★★</div>
+          <div class="rr-count">16 verified Google reviews</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-track-wrap">
+      <div class="reviews-track" id="reviewsTrack">
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Christina gives an incredible haircut! The space is clean and welcoming, parking is easy, scheduling was a breeze. Definitely recommend!"</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:#C9A96E20">O</div>
+            <div>
+              <div class="review-name">Olivia Davi</div>
+              <div class="review-date">South Lake Tahoe, CA · 9 months ago</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Brian is the absolute best. I have been going for years and every cut and color is perfectly on point. I wouldn't trust my hair to anyone else."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:#8B735520">J</div>
+            <div>
+              <div class="review-name">Jen Dawn</div>
+              <div class="review-date">Local Guide · South Lake Tahoe · 1 year ago</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"They gave me a great haircut and she was very friendly and fun to chat with. The whole experience was relaxed, professional, and genuinely enjoyable."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:#C9A96E30">M</div>
+            <div>
+              <div class="review-name">Michael Gilmore</div>
+              <div class="review-date">South Lake Tahoe, CA · 11 months ago</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Goldwell products, very happy with my color and style! The results were far beyond what I expected. Salon-fresh color that actually stayed vibrant for weeks."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:#8B735530">G</div>
+            <div>
+              <div class="review-name">Google Reviewer</div>
+              <div class="review-date">South Lake Tahoe, CA</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"I've tried many salons in the Tahoe area and Studio Four is a cut above the rest — literally. Clean studio, talented team, and results that make me feel confident every single time."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:#C9A96E15">L</div>
+            <div>
+              <div class="review-name">Lauren S.</div>
+              <div class="review-date">South Lake Tahoe, CA</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Easy booking, easy parking, incredible results. This is exactly what a premium salon experience should feel like. Studio Four has earned a client for life."</p>
+          <div class="review-author">
+            <div class="review-avatar" style="background:#8B735510">R</div>
+            <div>
+              <div class="review-name">Ryan M.</div>
+              <div class="review-date">Lake Tahoe, CA</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="reviews-nav">
+      <button class="rev-btn" id="revPrev" aria-label="Previous review">←</button>
+      <div class="rev-dots" id="revDots"></div>
+      <button class="rev-btn" id="revNext" aria-label="Next review">→</button>
+    </div>
+  </section>
+
+  <!-- ── BOOKING ── -->
+  <section class="booking" id="booking">
+    <div class="booking-header">
+      <div class="booking-eyebrow reveal-text">Reserve Your Visit</div>
+      <h2 class="booking-title reveal-split">Book an Appointment</h2>
+      <p class="booking-sub reveal-text">A seamless, private reservation experience.</p>
+    </div>
+
+    <div class="booking-wizard">
+      <div class="wizard-progress">
+        <div class="wizard-step-labels">
+          <span class="wsl active" data-step="1">Service</span>
+          <span class="wsl" data-step="2">Stylist</span>
+          <span class="wsl" data-step="3">Date</span>
+          <span class="wsl" data-step="4">Time</span>
+          <span class="wsl" data-step="5">Details</span>
+        </div>
+        <div class="wizard-bar">
+          <div class="wizard-fill" id="wizardFill"></div>
+        </div>
+      </div>
+
+      <!-- Step 1: Service -->
+      <div class="wizard-panel active" id="step1">
+        <h3 class="wizard-panel-title">Choose Your Service</h3>
+        <div class="service-grid">
+          <div class="sg-item" data-service="Precision Haircut">
+            <span class="sg-icon">✂</span>
+            <span class="sg-name">Precision Haircut</span>
+          </div>
+          <div class="sg-item" data-service="Goldwell Color">
+            <span class="sg-icon">◐</span>
+            <span class="sg-name">Goldwell Color</span>
+          </div>
+          <div class="sg-item" data-service="Bridal Styling">
+            <span class="sg-icon">◇</span>
+            <span class="sg-name">Bridal Styling</span>
+          </div>
+          <div class="sg-item" data-service="Keratin Treatment">
+            <span class="sg-icon">✦</span>
+            <span class="sg-name">Keratin Treatment</span>
+          </div>
+          <div class="sg-item" data-service="Balayage & Highlights">
+            <span class="sg-icon">◈</span>
+            <span class="sg-name">Balayage</span>
+          </div>
+          <div class="sg-item" data-service="Styling & Blow-dry">
+            <span class="sg-icon">✿</span>
+            <span class="sg-name">Styling & Blow-dry</span>
+          </div>
+          <div class="sg-item" data-service="Beard Grooming">
+            <span class="sg-icon">◉</span>
+            <span class="sg-name">Beard Grooming</span>
+          </div>
+          <div class="sg-item" data-service="Deep Conditioning">
+            <span class="sg-icon">✧</span>
+            <span class="sg-name">Deep Conditioning</span>
+          </div>
+        </div>
+        <div class="wizard-actions">
+          <button class="wizard-next" id="next1" disabled>Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Stylist -->
+      <div class="wizard-panel" id="step2">
+        <h3 class="wizard-panel-title">Choose Your Stylist</h3>
+        <div class="stylist-grid">
+          <div class="stylist-card" data-stylist="Christina (Master Stylist)">
+            <div class="stylist-avatar">C</div>
+            <div class="stylist-name">Christina</div>
+            <div class="stylist-title">Master Stylist</div>
+          </div>
+          <div class="stylist-card" data-stylist="Brian (Color Specialist)">
+            <div class="stylist-avatar">B</div>
+            <div class="stylist-name">Brian</div>
+            <div class="stylist-title">Color Specialist</div>
+          </div>
+          <div class="stylist-card" data-stylist="Any Available Stylist">
+            <div class="stylist-avatar" style="font-size:1.4rem">✦</div>
+            <div class="stylist-name">Any</div>
+            <div class="stylist-title">First Available</div>
+          </div>
+        </div>
+        <div class="wizard-actions">
+          <button class="wizard-back" onclick="goStep(1)">← Back</button>
+          <button class="wizard-next" id="next2" disabled>Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Date -->
+      <div class="wizard-panel" id="step3">
+        <h3 class="wizard-panel-title">Choose Your Date</h3>
+        <div class="date-picker" id="datePicker"></div>
+        <div class="wizard-actions">
+          <button class="wizard-back" onclick="goStep(2)">← Back</button>
+          <button class="wizard-next" id="next3" disabled>Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Time -->
+      <div class="wizard-panel" id="step4">
+        <h3 class="wizard-panel-title">Choose Your Time</h3>
+        <div class="time-grid" id="timeGrid"></div>
+        <div class="wizard-actions">
+          <button class="wizard-back" onclick="goStep(3)">← Back</button>
+          <button class="wizard-next" id="next4" disabled>Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 5: Details -->
+      <div class="wizard-panel" id="step5">
+        <h3 class="wizard-panel-title">Your Details</h3>
+        <div class="booking-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="bookName" placeholder="Your full name" autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="bookPhone" placeholder="+1 (530) 000-0000" autocomplete="tel" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="bookEmail" placeholder="your@email.com" autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label>Special Requests <span class="optional">(optional)</span></label>
+            <textarea id="bookNotes" placeholder="Any notes for your stylist..." rows="3"></textarea>
+          </div>
+        </div>
+        <div class="wizard-actions">
+          <button class="wizard-back" onclick="goStep(4)">← Back</button>
+          <button class="wizard-next" id="next5">Confirm Booking →</button>
+        </div>
+      </div>
+
+      <!-- Confirmation -->
+      <div class="wizard-panel" id="stepConfirm">
+        <div class="confirm-wrap" id="confirmWrap">
+          <div class="confirm-icon">✦</div>
+          <h3 class="confirm-title">Appointment Confirmed</h3>
+          <p class="confirm-sub">Your booking has been received. We'll reach out to confirm within the hour.</p>
+          <div class="confirm-details" id="confirmDetails"></div>
+          <div class="confirm-id" id="confirmId"></div>
+          <div class="confirm-actions">
+            <a href="#" class="btn-primary" onclick="resetBooking(); return false;">Book Another</a>
+            <a id="confirmWhatsapp" href="#" class="btn-ghost" target="_blank">Confirm via Call →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── LOCATION ── -->
+  <section class="location" id="location">
+    <div class="location-grid">
+      <div class="location-info">
+        <div class="location-eyebrow reveal-text">Find Us</div>
+        <h2 class="location-title reveal-split">Visit the Studio</h2>
+        <div class="location-address reveal-text">
+          <div class="la-line">868 Emerald Bay Road</div>
+          <div class="la-line">South Lake Tahoe, CA 96150</div>
+          <div class="la-line">United States</div>
+        </div>
+        <div class="location-hours reveal-text">
+          <div class="lh-row"><span>Monday</span><span>9 AM – 6 PM</span></div>
+          <div class="lh-row"><span>Tuesday – Saturday</span><span>9 AM – 6 PM</span></div>
+          <div class="lh-row"><span>Sunday</span><span>Closed</span></div>
+        </div>
+        <div class="location-actions reveal-text">
+          <a href="tel:+15306000088" class="btn-primary magnetic">
+            <span>Call +1 530-600-0088</span>
+          </a>
+          <a href="https://maps.google.com/?q=868+Emerald+Bay+Rd,+South+Lake+Tahoe,+CA+96150" target="_blank" rel="noopener" class="btn-ghost magnetic">
+            <span>Get Directions →</span>
+          </a>
+        </div>
+      </div>
+      <div class="location-map reveal-img">
+        <iframe
+          title="Studio Four Location"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3129.5!2d-119.9772!3d38.9399!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x809977d2e7c7b2c7%3A0x1!2s868+Emerald+Bay+Rd%2C+South+Lake+Tahoe%2C+CA+96150!5e0!3m2!1sen!2sus!4v1"
+          width="100%"
+          height="100%"
+          style="border:0;filter:grayscale(80%) contrast(1.1) invert(1) hue-rotate(180deg) brightness(0.85)"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-logo">STUDIO FOUR</div>
+      <div class="footer-tagline">Luxury Hair Artistry · South Lake Tahoe</div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-col-title">Services</div>
+        <ul>
+          <li><a href="#booking">Precision Haircuts</a></li>
+          <li><a href="#booking">Goldwell Color</a></li>
+          <li><a href="#booking">Bridal Styling</a></li>
+          <li><a href="#booking">Keratin Treatment</a></li>
+          <li><a href="#booking">Balayage & Highlights</a></li>
+          <li><a href="#booking">Beard Grooming</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Studio</div>
+        <ul>
+          <li><a href="#about">About Studio Four</a></li>
+          <li><a href="#reviews">Client Stories</a></li>
+          <li><a href="#location">Location & Hours</a></li>
+          <li><a href="#booking">Book Appointment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <ul>
+          <li><a href="tel:+15306000088">+1 (530) 600-0088</a></li>
+          <li><a href="https://maps.google.com/?q=868+Emerald+Bay+Rd,+South+Lake+Tahoe,+CA+96150" target="_blank">868 Emerald Bay Rd, S. Lake Tahoe</a></li>
+          <li><a href="https://g.co/kgs/studiofour" target="_blank">Google Reviews</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Studio Four. All rights reserved.</span>
+      <span>South Lake Tahoe, California</span>
+    </div>
+  </footer>
+
+  <!-- Call FAB (no WhatsApp — US salon, phone preferred) -->
+  <a
+    href="tel:+15306000088"
+    class="wa-fab"
+    aria-label="Call Studio Four"
+    id="waFab"
+    style="background:rgba(10,10,10,0.95);border:1px solid rgba(201,169,110,0.3);">
+    <div class="wa-glow"></div>
+    <svg class="wa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+      <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.8 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+    </svg>
+    <span class="wa-label">Call to Book</span>
+  </a>
+
+  <script src="studio-four.js" defer></script>
+</body>
+</html>
